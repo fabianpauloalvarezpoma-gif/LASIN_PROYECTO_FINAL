@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimuCrisis Bolivia — Simulador de Abastecimiento y Economía Familiar</title>
+  <meta name="description" content="Simulador educativo interactivo de abastecimiento, precios y economía familiar en Bolivia. Proyecto Final Programación Web I." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Cargando">
+  <div class="loader-ring"></div>
+  <p class="loader-text">SimuCrisis Bolivia</p>
+</div>
+
+<div id="scroll-bar" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+
+    <div class="logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">SimuCrisis <em>Bolivia</em></span>
+    </div>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+      <a href="#inicio"      data-i18n="nav_inicio">Inicio</a>
+      <a href="#contexto"    data-i18n="nav_contexto">Contexto</a>
+      <a href="#simuladores" data-i18n="nav_sims">Simuladores</a>
+      <a href="#casos"       data-i18n="nav_casos">Casos de estudio</a>
+      <a href="#historial"   data-i18n="nav_hist">Historial</a>
+      <a href="#estadisticas"data-i18n="nav_stats">Estadísticas</a>
+      <a href="#impacto"     data-i18n="nav_imp">Impacto Total</a>
+      <a href="#comparador"  data-i18n="nav_comp">Comparador</a>
+      <a href="#conclusiones"data-i18n="nav_conc">Conclusiones</a>
+      <a href="#feedback"    data-i18n="nav_feed">Feedback</a>
+    </nav>
+
+    <div class="header-controls">
+      <button class="ctrl-btn" id="langToggle" title="Cambiar idioma / Change language" aria-label="Toggle language">
+        <span id="langLabel">ES</span>
+      </button>
+      <button class="ctrl-btn" id="themeToggle" title="Cambiar tema" aria-label="Toggle theme">
+        <span id="themeIcon">☀️</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-bg-grid" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-badge" data-i18n="hero_badge">Proyecto Final · Programación Web I</div>
+    <h1 class="hero-title">
+      <span data-i18n="hero_title1">Simulador de</span><br/>
+      <span class="highlight" data-i18n="hero_title2">Abastecimiento</span><br/>
+      <span data-i18n="hero_title3">y Economía Familiar</span>
+    </h1>
+    <p class="hero-desc">
+      <span data-i18n="hero_desc_pre">Calcula en tiempo real cómo</span>
+      <strong class="typewriter-wrap">
+        <span id="typewriter" class="typewriter-word">carburante</span><span class="typewriter-cursor">|</span>
+      </strong>
+      <span data-i18n="hero_desc_post">afecta a las familias bolivianas.</span>
+    </p>
+    <br>
+    <div class="hero-image" style="margin: 2rem auto; max-width: 600px;">
+      <img src="img/hero-principal.png" alt="SimuCrisis Bolivia Dashboard" style="width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-pill">📊 <span data-i18n="stat1">6 simuladores</span></div>
+      <div class="stat-pill">📐 <span data-i18n="stat2">Modelos matemáticos</span></div>
+      <div class="stat-pill">📈 <span data-i18n="stat3">Gráficos en vivo</span></div>
+      <div class="stat-pill">📱 <span data-i18n="stat4">Diseño responsivo</span></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#simuladores" class="btn btn-primary" data-i18n="btn_explorar">Explorar simuladores ↓</a>
+      <a href="#casos"       class="btn btn-ghost"   data-i18n="btn_casos">Ver casos de estudio</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="contexto-section" id="contexto">
+  <div class="container">
+    <div class="section-label" data-i18n="ctx_label">Contexto</div>
+    <h2 data-i18n="ctx_title">¿Por qué este simulador?</h2>
+    <div class="contexto-grid">
+      <div class="ctx-card">
+        <div class="ctx-icon">⛽</div>
+        <img src="img/ctx-escasez.jpg" alt="Filas por carburante" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx1_title">Escasez de carburante</h3>
+        <p data-i18n="ctx1_desc">Las largas filas en estaciones de servicio generan incertidumbre sobre la duración de las reservas disponibles.</p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">📈</div>
+        <img src="img/ctx-inflacion.jpg" alt="Inflación de precios" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx2_title">Inflación de precios</h3>
+        <p data-i18n="ctx2_desc">Los precios de la canasta familiar aumentan, erosionando el poder adquisitivo de los hogares mes a mes.</p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">🚧</div>
+        <img src="img/ctx-bloqueos.jpg" alt="Bloqueos y desvíos" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx3_title">Bloqueos y desvíos</h3>
+        <p data-i18n="ctx3_desc">Los bloqueos de rutas incrementan los costos de transporte y afectan el abastecimiento en todo el país.</p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">😨</div>
+        <img src="img/ctx-panico.jpg" alt="Compras por pánico" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx4_title">Compras por pánico</h3>
+        <p data-i18n="ctx4_desc">Los rumores de escasez provocan sobredemanda que agota stocks más rápido que en condiciones normales.</p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">💸</div>
+        <img src="img/ctx-salario.jpg" alt="Pérdida del salario real" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx5_title">Pérdida del salario real</h3>
+        <p data-i18n="ctx5_desc">Con el mismo ingreso, las familias compran progresivamente menos productos básicos cada mes.</p>
+      </div>
+      <div class="ctx-card">
+        <div class="ctx-icon">🛒</div>
+        <img src="img/ctx-presupuesto.jpg" alt="Presupuesto familiar" style="width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 1rem;">
+        <h3 data-i18n="ctx6_title">Presupuesto familiar</h3>
+        <p data-i18n="ctx6_desc">Las familias deben priorizar y calcular con mayor cuidado qué productos pueden comprar con su presupuesto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="simuladores-section" id="simuladores">
+  <div class="container">
+    <div class="section-label" data-i18n="sim_label">Herramientas</div>
+    <h2 data-i18n="sim_title">Elige un simulador</h2>
+    <p class="section-desc" data-i18n="sim_desc">Selecciona el escenario, ingresa los datos y obtén resultados con gráficos interactivos.</p>
+
+    <div class="tabs-wrapper">
+      <div class="tabs" role="tablist" aria-label="Simuladores disponibles">
+        <button class="tab active" data-tab="carburante" role="tab" aria-selected="true">⛽ <span data-i18n="tab1">Carburante</span></button>
+        <button class="tab" data-tab="precios"     role="tab">🛒 <span data-i18n="tab2">Precios</span></button>
+        <button class="tab" data-tab="transporte"  role="tab">🚗 <span data-i18n="tab3">Transporte</span></button>
+        <button class="tab" data-tab="presupuesto" role="tab">💰 <span data-i18n="tab4">Presupuesto</span></button>
+        <button class="tab" data-tab="escasez"     role="tab">😨 <span data-i18n="tab5">Escasez</span></button>
+        <button class="tab" data-tab="poder"       role="tab">📉 <span data-i18n="tab6">Poder Adq.</span></button>
+      </div>
+    </div>
+
+    <article class="sim-panel active" id="tab-carburante" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">⛽</span>
+        <div>
+          <h3 data-i18n="simA_title">Simulador de Abastecimiento de Carburante</h3>
+          <p data-i18n="simA_desc">Calcula cuántos días durará la reserva según consumo y reabastecimiento diario.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="modo-toggle" role="group" aria-label="Modo de cálculo">
+          <button class="modo-btn active" id="btn-modo-n" onclick="setModoCarburante('normal')">¿Cuántos días dura?</button>
+          <button class="modo-btn"        id="btn-modo-i" onclick="setModoCarburante('inverso')">¿Cuánto reabastecimiento necesito?</button>
+        </div>
+
+        <div id="panel-normal-carb">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="c_inicial" data-i18n="c_ini_lbl">Reserva inicial (litros)<span class="tt" data-tip="Total de litros en el depósito al inicio.">?</span></label>
+              <input type="number" id="c_inicial" placeholder="10000" min="0" aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label for="c_consumo" data-i18n="c_con_lbl">Consumo diario (litros)<span class="tt" data-tip="Litros despachados por día en condiciones normales.">?</span></label>
+              <input type="number" id="c_consumo" placeholder="1200" min="0" aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label for="c_reabastece" data-i18n="c_rea_lbl">Reabastecimiento diario (litros)<span class="tt" data-tip="Litros que llegan cada día como nuevo suministro.">?</span></label>
+              <input type="number" id="c_reabastece" placeholder="300" min="0" aria-required="true"/>
+            </div>
+            <div class="form-group">
+              <label for="c_critico" data-i18n="c_cri_lbl">Nivel crítico (litros)<span class="tt" data-tip="Cantidad mínima antes de considerar una emergencia de abastecimiento.">?</span></label>
+              <input type="number" id="c_critico" placeholder="2000" min="0" aria-required="true"/>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calcularCarburante()">Calcular</button>
+            <button class="btn btn-ghost"   onclick="limpiarSim('carburante')">Limpiar</button>
+            <button class="btn btn-export"  onclick="exportarResultado('resultado-carburante','Carburante')">🖨 Exportar</button>
+            <button class="btn btn-share"   onclick="compartirResultado('carburante')">🔗 Compartir</button>
+            <span class="autosave-dot" id="dot-carburante" title="Datos guardados automáticamente"></span>
+          </div>
+        </div>
+
+        <div id="panel-inverso-carb" class="panel-inverso">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ci_inicial">Reserva inicial (litros)<span class="tt" data-tip="Litros disponibles en este momento.">?</span></label>
+              <input type="number" id="ci_inicial" placeholder="10000" min="0"/>
+            </div>
+            <div class="form-group">
+              <label for="ci_consumo">Consumo diario (litros)<span class="tt" data-tip="Litros que se consumen por día.">?</span></label>
+              <input type="number" id="ci_consumo" placeholder="1200" min="0"/>
+            </div>
+            <div class="form-group">
+              <label for="ci_dias">¿Cuántos días quiero que dure?<span class="tt" data-tip="Número de días objetivo de duración de la reserva.">?</span></label>
+              <input type="number" id="ci_dias" placeholder="15" min="1"/>
+            </div>
+            <div class="form-group">
+              <label for="ci_critico">Nivel crítico (litros)<span class="tt" data-tip="Cantidad mínima al finalizar los días objetivo.">?</span></label>
+              <input type="number" id="ci_critico" placeholder="2000" min="0"/>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="calcularCarburanteInverso()">Calcular reabastecimiento necesario</button>
+            <button class="btn btn-ghost"   onclick="limpiarSim('carburante')">Limpiar</button>
+          </div>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-carburante"></div>
+    </article>
+
+    <article class="sim-panel" id="tab-precios" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">🛒</span>
+        <div>
+          <h3 data-i18n="simB_title">Simulador de Precios de Alimentos</h3>
+          <p data-i18n="simB_desc">Calcula el impacto del aumento de precios en el gasto mensual familiar.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div id="productos-lista">
+          <div class="producto-row">
+            <div class="form-grid four-col">
+              <div class="form-group"><label data-i18n="p_nom">Producto</label><input type="text" class="p-nombre" placeholder="Arroz"/></div>
+              <div class="form-group"><label data-i18n="p_ant">Precio anterior (Bs)</label><input type="number" class="p-anterior" placeholder="8" min="0" step="0.01"/></div>
+              <div class="form-group"><label data-i18n="p_act">Precio actual (Bs)</label><input type="number" class="p-actual" placeholder="11" min="0" step="0.01"/></div>
+              <div class="form-group"><label data-i18n="p_cant">Cantidad mensual</label><input type="number" class="p-cantidad" placeholder="10" min="0"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="agregarProducto()" data-i18n="btn_add_prod">+ Agregar producto</button>
+          <button class="btn btn-primary"   onclick="calcularPrecios()">Calcular</button>
+          <button class="btn btn-ghost"     onclick="resetPrecios()">Limpiar</button>
+          <button class="btn btn-export"    onclick="exportarResultado('resultado-precios','Precios')">🖨 Exportar</button>
+              <button class="btn btn-csv" onclick="exportarCSV('#tab-precios .res-tabla','resultado-precios')">📥 CSV</button>
+              <button class="btn btn-share" onclick="compartirResultado('precios')">🔗 Compartir</button>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-precios"></div>
+    </article>
+
+    <article class="sim-panel" id="tab-transporte" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">🚗</span>
+        <div>
+          <h3 data-i18n="simC_title">Simulador de Costo de Transporte</h3>
+          <p data-i18n="simC_desc">Estima el aumento del costo por bloqueos, desvíos o alza de combustible.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="form-grid">
+          <div class="form-group"><label for="t_normal" data-i18n="t_nor">Distancia normal (km)<span class="tt" data-tip="Kilómetros de la ruta habitual sin bloqueos.">?</span></label><input type="number" id="t_normal" placeholder="10" min="0" step="0.1"/></div>
+          <div class="form-group"><label for="t_desvio" data-i18n="t_des">Distancia con desvío (km)<span class="tt" data-tip="Kilómetros de la ruta alternativa por el bloqueo.">?</span></label><input type="number" id="t_desvio" placeholder="16" min="0" step="0.1"/></div>
+          <div class="form-group"><label for="t_costo_km" data-i18n="t_cos">Costo por kilómetro (Bs)</label><input type="number" id="t_costo_km" placeholder="2" min="0" step="0.01"/></div>
+          <div class="form-group"><label for="t_viajes" data-i18n="t_via">Viajes por semana</label><input type="number" id="t_viajes" placeholder="5" min="0"/></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcularTransporte()">Calcular</button>
+          <button class="btn btn-ghost"   onclick="limpiarSim('transporte')" data-i18n="btn_limpiar">Limpiar</button>
+          <button class="btn btn-export"  onclick="exportarResultado('resultado-transporte','Transporte')">🖨 Exportar</button>
+          <button class="btn btn-csv" onclick="exportarCSV('#tab-transporte .res-tabla','resultado-transporte')">📥 CSV</button>
+          <button class="btn btn-share" onclick="compartirResultado('transporte')">🔗 Compartir</button>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-transporte"></div>
+    </article>
+
+    <article class="sim-panel" id="tab-presupuesto" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">💰</span>
+        <div>
+          <h3 data-i18n="simD_title">Simulador de Compras Familiares</h3>
+          <p data-i18n="simD_desc">Verifica si el presupuesto alcanza para cubrir las compras básicas del mes.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="form-group" style="max-width:320px;margin-bottom:1rem">
+          <label for="pres_total" data-i18n="pres_lbl">Presupuesto familiar disponible (Bs)</label>
+          <input type="number" id="pres_total" placeholder="500" min="0" step="0.01"/>
+        </div>
+        <div id="items-lista">
+          <div class="item-row">
+            <div class="form-grid three-col">
+              <div class="form-group"><label data-i18n="i_nom">Producto</label><input type="text" class="i-nombre" placeholder="Arroz"/></div>
+              <div class="form-group"><label data-i18n="i_pre">Precio (Bs)</label><input type="number" class="i-precio" placeholder="12" min="0" step="0.01"/></div>
+              <div class="form-group"><label data-i18n="i_cant">Cantidad</label><input type="number" class="i-cantidad" placeholder="2" min="0"/></div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="agregarItem()" data-i18n="btn_add_item">+ Agregar ítem</button>
+          <button class="btn btn-primary"   onclick="calcularPresupuesto()" data-i18n="btn_calc">Calcular</button>
+          <button class="btn btn-ghost"     onclick="resetPresupuesto()" data-i18n="btn_limpiar">Limpiar</button>
+          <button class="btn btn-export"    onclick="exportarResultado('resultado-presupuesto','Presupuesto')" data-i18n="btn_export">🖨 Exportar</button>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-presupuesto"></div>
+    </article>
+
+    <article class="sim-panel" id="tab-escasez" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">😨</span>
+        <div>
+          <h3 data-i18n="simE_title">Simulador de Rumor de Escasez</h3>
+          <p data-i18n="simE_desc">Simula cómo los rumores de escasez generan sobredemanda y agotan el stock.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="form-grid">
+          <div class="form-group"><label for="e_demanda" data-i18n="e_dem">Demanda normal (unidades)</label><input type="number" id="e_demanda" placeholder="100" min="0"/></div>
+          <div class="form-group"><label for="e_porcentaje" data-i18n="e_por">Aumento por rumor (%)<span class="tt" data-tip="Porcentaje en que sube la demanda cuando circula un rumor de escasez.">?</span></label><input type="number" id="e_porcentaje" placeholder="40" min="0" max="1000"/></div>
+          <div class="form-group"><label for="e_stock" data-i18n="e_sto">Stock disponible (unidades)</label><input type="number" id="e_stock" placeholder="120" min="0"/></div>
+          <div class="form-group"><label for="e_personas" data-i18n="e_per">Número de familias</label><input type="number" id="e_personas" placeholder="50" min="0"/></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcularEscasez()">Calcular</button>
+          <button class="btn btn-ghost"   onclick="limpiarSim('escasez')" data-i18n="btn_limpiar">Limpiar</button>
+          <button class="btn btn-export"  onclick="exportarResultado('resultado-escasez','Escasez')">🖨 Exportar</button>
+          <button class="btn btn-csv" onclick="exportarCSV('#tab-escasez .res-tabla','resultado-escasez')">📥 CSV</button>
+          <button class="btn btn-share" onclick="compartirResultado('escasez')">🔗 Compartir</button>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-escasez"></div>
+    </article>
+
+    <article class="sim-panel" id="tab-poder" role="tabpanel">
+      <div class="sim-header">
+        <span class="sim-icon" aria-hidden="true">📉</span>
+        <div>
+          <h3 data-i18n="simF_title">Simulador de Pérdida del Poder Adquisitivo</h3>
+          <p data-i18n="simF_desc">Calcula cuánto menos puede comprar una familia con el mismo ingreso.</p>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="form-grid">
+          <div class="form-group"><label for="pa_ingreso" data-i18n="pa_ing">Ingreso familiar mensual (Bs)</label><input type="number" id="pa_ingreso" placeholder="3000" min="0" step="0.01"/></div>
+          <div class="form-group"><label for="pa_gasto_ant" data-i18n="pa_gant">Gasto mensual anterior (Bs)</label><input type="number" id="pa_gasto_ant" placeholder="1800" min="0" step="0.01"/></div>
+          <div class="form-group"><label for="pa_gasto_act" data-i18n="pa_gact">Gasto mensual actual (Bs)</label><input type="number" id="pa_gasto_act" placeholder="2400" min="0" step="0.01"/></div>
+          <div class="form-group"><label for="pa_canasta" data-i18n="pa_can">Precio canasta básica anterior (Bs)<span class="tt" data-tip="Costo de la canasta familiar completa antes del alza de precios.">?</span></label><input type="number" id="pa_canasta" placeholder="1500" min="0" step="0.01"/></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="calcularPoderAdquisitivo()">Calcular</button>
+          <button class="btn btn-ghost"   onclick="limpiarSim('poder')" data-i18n="btn_limpiar">Limpiar</button>
+          <button class="btn btn-export"  onclick="exportarResultado('resultado-poder','PoderAdquisitivo')">🖨 Exportar</button>
+          <button class="btn btn-csv" onclick="exportarCSV('#tab-poder .res-tabla','resultado-poder')">📥 CSV</button>
+          <button class="btn btn-share" onclick="compartirResultado('poder')">🔗 Compartir</button>
+        </div>
+      </div>
+      <div class="resultado-area" id="resultado-poder"></div>
+    </article>
+
+  </div>
+</section>
+
+
+<section class="casos-section" id="casos">
+  <div class="container">
+    <div class="section-label" data-i18n="casos_label">Verificación</div>
+    <h2 data-i18n="casos_title">Casos de estudio para probar</h2>
+    <p class="section-desc" data-i18n="casos_desc">Haz clic en cualquier caso para cargar los datos automáticamente y ejecutar el cálculo.</p>
+    <div class="casos-grid">
+
+      <div class="caso-card" onclick="cargarCaso('carburante')" role="button" tabindex="0" aria-label="Cargar caso de carburante">
+        <img src="img/caso-carburante.jpg" alt="Caso Carburante" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">01</div>
+        <h3 data-i18n="caso1_title">Reserva de Carburante</h3>
+        <table class="caso-tabla" aria-label="Datos del caso">
+          <tr><td>Reserva inicial</td><td><strong>10,000 L</strong></td></tr>
+          <tr><td>Consumo diario</td><td><strong>1,200 L</strong></td></tr>
+          <tr><td>Reabastecimiento</td><td><strong>300 L/día</strong></td></tr>
+          <tr><td>Nivel crítico</td><td><strong>2,000 L</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 ~8.9 días al nivel crítico</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+      <div class="caso-card" onclick="cargarCaso('precios')" role="button" tabindex="0">
+        <img src="img/caso-precios.jpg" alt="Caso Precios" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">02</div>
+        <h3 data-i18n="caso2_title">Aumento de Precios</h3>
+        <table class="caso-tabla">
+          <tr><td>Arroz</td><td><strong>8 → 11 Bs (×10)</strong></td></tr>
+          <tr><td>Papa</td><td><strong>7 → 10 Bs (×8)</strong></td></tr>
+          <tr><td>Aceite</td><td><strong>12 → 18 Bs (×4)</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 Diferencia +104 Bs/mes</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+      <div class="caso-card" onclick="cargarCaso('transporte')" role="button" tabindex="0">
+        <img src="img/caso-transporte.jpg" alt="Caso Transporte" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">03</div>
+        <h3 data-i18n="caso3_title">Transporte con Desvío</h3>
+        <table class="caso-tabla">
+          <tr><td>Distancia normal</td><td><strong>10 km</strong></td></tr>
+          <tr><td>Con desvío</td><td><strong>16 km</strong></td></tr>
+          <tr><td>Costo por km</td><td><strong>2 Bs</strong></td></tr>
+          <tr><td>Viajes/semana</td><td><strong>5</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 +60 Bs/semana adicionales</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+      <div class="caso-card" onclick="cargarCaso('presupuesto')" role="button" tabindex="0">
+        <img src="img/caso-presupuesto.jpg" alt="Caso Presupuesto" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">04</div>
+        <h3 data-i18n="caso4_title">Presupuesto Familiar</h3>
+        <table class="caso-tabla">
+          <tr><td>Presupuesto</td><td><strong>500 Bs</strong></td></tr>
+          <tr><td>Total compra</td><td><strong>580 Bs</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 Faltan 80 Bs</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+      <div class="caso-card" onclick="cargarCaso('escasez')" role="button" tabindex="0">
+        <img src="img/caso-escasez.jpg" alt="Caso Escasez" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">05</div>
+        <h3 data-i18n="caso5_title">Rumor de Escasez</h3>
+        <table class="caso-tabla">
+          <tr><td>Demanda normal</td><td><strong>100 u.</strong></td></tr>
+          <tr><td>Aumento rumor</td><td><strong>40%</strong></td></tr>
+          <tr><td>Stock disponible</td><td><strong>120 u.</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 Nueva demanda 140 — déficit</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+      <div class="caso-card" onclick="cargarCaso('poder')" role="button" tabindex="0">
+        <img src="img/caso-poder.jpg" alt="Caso Poder Adquisitivo" style="width: 100%; height: 120px; object-fit: cover; border-radius: 8px 8px 0 0; margin-bottom: 0.5rem; display: block;">
+        <div class="caso-numero">06</div>
+        <h3 data-i18n="caso6_title">Pérdida Poder Adquisitivo</h3>
+        <table class="caso-tabla">
+          <tr><td>Ingreso mensual</td><td><strong>3,000 Bs</strong></td></tr>
+          <tr><td>Gasto anterior</td><td><strong>1,800 Bs</strong></td></tr>
+          <tr><td>Gasto actual</td><td><strong>2,400 Bs</strong></td></tr>
+        </table>
+        <div class="caso-resultado">🎯 Pérdida del 20% del poder adquisitivo</div>
+        <div class="caso-cta" data-i18n="caso_cta">Cargar en simulador →</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="historial-section" id="historial">
+  <div class="container">
+    <div class="section-label" data-i18n="hist_label">Registro</div>
+    <h2 data-i18n="hist_title">Historial de cálculos</h2>
+    <p class="section-desc" data-i18n="hist_desc">Los últimos 10 cálculos realizados se guardan automáticamente, incluso si recargas la página.</p>
+    <div class="hist-toolbar">
+      <button class="btn btn-ghost btn-sm" onclick="limpiarHistorial()" data-i18n="btn_clear_hist">🗑 Limpiar historial</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportarHistorial()" data-i18n="btn_exp_hist">📥 Exportar historial</button>
+    </div>
+    <div id="historial-container">
+      <div class="hist-vacio">
+        <span>📋</span>
+        <p data-i18n="hist_empty">Aún no hay cálculos. Usa cualquier simulador para que aparezcan aquí.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="stats-section" id="estadisticas">
+  <div class="container">
+    <div class="section-label" data-i18n="stats_label">Métricas</div>
+    <h2 data-i18n="stats_title">Estadísticas de uso</h2>
+    <p class="section-desc" data-i18n="stats_desc">Resumen acumulado de todos los cálculos realizados en esta sesión.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">🔢</div>
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl" data-i18n="stat_lbl1">Simulaciones realizadas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⛽</div>
+        <div class="stat-val" id="stat-carb">0</div>
+        <div class="stat-lbl" data-i18n="stat_lbl2">Cálculos de carburante</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💸</div>
+        <div class="stat-val" id="stat-perd">0 Bs</div>
+        <div class="stat-lbl" data-i18n="stat_lbl3">Pérdida máxima calculada</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <div class="stat-val" id="stat-fav">—</div>
+        <div class="stat-lbl" data-i18n="stat_lbl4">Simulador más usado</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-val" id="stat-criticos">0</div>
+        <div class="stat-lbl" data-i18n="stat_lbl5">Resultados críticos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-val" id="stat-normales">0</div>
+        <div class="stat-lbl" data-i18n="stat_lbl6">Resultados normales</div>
+      </div>
+    </div>
+
+    <div class="chart-container" style="height:280px;margin-top:2rem;max-width:500px">
+      <div class="chart-title">Frecuencia de uso por simulador</div>
+      <canvas id="chartRadar"></canvas>
+    </div>
+  </div>
+</section>
+
+
+<section class="formulas-section" id="formulas">
+  <div class="container">
+    <div class="section-label" data-i18n="form_label">Matemáticas</div>
+    <h2 data-i18n="form_title">Modelos matemáticos utilizados</h2>
+    <div class="formulas-grid">
+      <div class="formula-card">
+        <div class="formula-icon">⛽</div>
+        <h3>Reserva de carburante</h3>
+        <div class="formula-code">R<sub>n</sub> = R<sub>n-1</sub> + Reabasto − Consumo</div>
+        <p>Modelo iterativo diario que calcula la reserva restante cada día hasta alcanzar el nivel crítico.</p>
+      </div>
+      <div class="formula-card">
+        <div class="formula-icon">📈</div>
+        <h3>Porcentaje de aumento</h3>
+        <div class="formula-code">% = ((P<sub>actual</sub> − P<sub>ant</sub>) / P<sub>ant</sub>) × 100</div>
+        <p>Mide cuánto aumentó el precio en relación al precio anterior como porcentaje.</p>
+      </div>
+      <div class="formula-card">
+        <div class="formula-icon">🚗</div>
+        <h3>Costo adicional transporte</h3>
+        <div class="formula-code">C<sub>extra</sub> = (D<sub>desvío</sub> − D<sub>normal</sub>) × Costo/km</div>
+        <p>Calcula el costo extra por kilómetros adicionales debidos al desvío de ruta.</p>
+      </div>
+      <div class="formula-card">
+        <div class="formula-icon">😨</div>
+        <h3>Nueva demanda por pánico</h3>
+        <div class="formula-code">D<sub>nueva</sub> = D<sub>normal</sub> × (1 + %/100)</div>
+        <p>Modela cómo un rumor de escasez incrementa la demanda sobre el stock disponible.</p>
+      </div>
+      <div class="formula-card">
+        <div class="formula-icon">📉</div>
+        <h3>Pérdida del poder adquisitivo</h3>
+        <div class="formula-code">% pérdida = (ΔGasto / Ingreso) × 100</div>
+        <p>Mide qué porcentaje del ingreso familiar es absorbido por el aumento en los gastos.</p>
+      </div>
+      <div class="formula-card">
+        <div class="formula-icon">💰</div>
+        <h3>Saldo del presupuesto</h3>
+        <div class="formula-code">Saldo = Presupuesto − Σ(Precio × Cantidad)</div>
+        <p>Suma todos los ítems y compara el total con el presupuesto disponible de la familia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="impacto-section" id="impacto">
+  <div class="container">
+    <div class="section-label">Análisis completo</div>
+    <h2>Panel de Impacto Total Familiar</h2>
+    <p class="section-desc">Combina los resultados de todos los simuladores para ver el impacto económico total sobre una familia boliviana típica.</p>
+
+    <div class="impacto-instruccion">
+      <span class="imp-icon">💡</span>
+      <p>Primero ejecuta los simuladores de <strong>Precios</strong>, <strong>Transporte</strong> y <strong>Poder Adquisitivo</strong>. Los resultados aparecerán aquí automáticamente.</p>
+    </div>
+
+    <div class="impacto-grid" id="impacto-grid">
+      <div class="imp-card" id="imp-precios">
+        <div class="imp-header">
+          <span>🛒</span>
+          <h3>Alza de precios</h3>
+        </div>
+        <div class="imp-valor" id="imp-val-precios">— Bs/mes</div>
+        <div class="imp-desc">Gasto extra por aumento de precios</div>
+        <div class="imp-bar-wrap"><div class="imp-bar" id="imp-bar-precios" style="width:0%"></div></div>
+      </div>
+      <div class="imp-card" id="imp-transporte">
+        <div class="imp-header">
+          <span>🚗</span>
+          <h3>Transporte</h3>
+        </div>
+        <div class="imp-valor" id="imp-val-transporte">— Bs/mes</div>
+        <div class="imp-desc">Gasto extra por desvíos y bloqueos</div>
+        <div class="imp-bar-wrap"><div class="imp-bar" id="imp-bar-transporte" style="width:0%"></div></div>
+      </div>
+      <div class="imp-card" id="imp-poder">
+        <div class="imp-header">
+          <span>📉</span>
+          <h3>Poder adquisitivo</h3>
+        </div>
+        <div class="imp-valor" id="imp-val-poder">— %</div>
+        <div class="imp-desc">Pérdida del poder de compra</div>
+        <div class="imp-bar-wrap"><div class="imp-bar" id="imp-bar-poder" style="width:0%"></div></div>
+      </div>
+      <div class="imp-card imp-total" id="imp-total-card">
+        <div class="imp-header">
+          <span>📊</span>
+          <h3>Impacto total mensual</h3>
+        </div>
+        <div class="imp-valor imp-total-val" id="imp-val-total">Ejecuta los simuladores</div>
+        <div class="imp-desc" id="imp-desc-total">El total aparecerá cuando completes al menos un simulador</div>
+        <div class="chart-container" style="height:180px;margin-top:1rem">
+          <canvas id="chartImpacto"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:1.5rem">
+      <button class="btn btn-primary" onclick="actualizarImpactoTotal()">🔄 Actualizar panel</button>
+      <button class="btn btn-export"  onclick="exportarResultado('impacto-grid','ImpactoTotal')">🖨 Exportar</button>
+      <button class="btn btn-csv"     onclick="exportarCSVImpacto()">📥 CSV</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="comparador-section" id="comparador">
+  <div class="container">
+    <div class="section-label">Análisis comparativo</div>
+    <h2>Comparador de Escenarios</h2>
+    <p class="section-desc">Simula dos escenarios distintos del mismo tipo y compara los resultados lado a lado.</p>
+
+    <div class="comp-tabs">
+      <button class="comp-tab active" data-comp="carburante">⛽ Carburante</button>
+      <button class="comp-tab" data-comp="precios">🛒 Precios</button>
+      <button class="comp-tab" data-comp="transporte">🚗 Transporte</button>
+    </div>
+
+    <div class="comp-panel active" id="comp-carburante">
+      <div class="comp-grid">
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-a">Escenario A</div>
+          <div class="form-grid" style="margin-top:.75rem">
+            <div class="form-group"><label>Reserva inicial (L)</label><input type="number" id="ca1_ini" placeholder="10000"/></div>
+            <div class="form-group"><label>Consumo diario (L)</label><input type="number" id="ca1_con" placeholder="1200"/></div>
+            <div class="form-group"><label>Reabastecimiento (L)</label><input type="number" id="ca1_rea" placeholder="300"/></div>
+            <div class="form-group"><label>Nivel crítico (L)</label><input type="number" id="ca1_cri" placeholder="2000"/></div>
+          </div>
+        </div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-b">Escenario B</div>
+          <div class="form-grid" style="margin-top:.75rem">
+            <div class="form-group"><label>Reserva inicial (L)</label><input type="number" id="ca2_ini" placeholder="8000"/></div>
+            <div class="form-group"><label>Consumo diario (L)</label><input type="number" id="ca2_con" placeholder="1500"/></div>
+            <div class="form-group"><label>Reabastecimiento (L)</label><input type="number" id="ca2_rea" placeholder="200"/></div>
+            <div class="form-group"><label>Nivel crítico (L)</label><input type="number" id="ca2_cri" placeholder="1500"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="compararCarburante()">⚡ Comparar escenarios</button></div>
+      <div id="comp-result-carburante" class="comp-result"></div>
+    </div>
+
+    <div class="comp-panel" id="comp-precios">
+      <div class="comp-grid">
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-a">Escenario A — Semana normal</div>
+          <div class="form-group" style="margin-top:.75rem"><label>Gasto semanal anterior (Bs)</label><input type="number" id="cp1_ant" placeholder="250"/></div>
+          <div class="form-group"><label>Gasto semanal actual (Bs)</label><input type="number" id="cp1_act" placeholder="340"/></div>
+        </div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-b">Escenario B — Semana de feriado</div>
+          <div class="form-group" style="margin-top:.75rem"><label>Gasto semanal anterior (Bs)</label><input type="number" id="cp2_ant" placeholder="250"/></div>
+          <div class="form-group"><label>Gasto semanal actual (Bs)</label><input type="number" id="cp2_act" placeholder="420"/></div>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="compararPrecios()">⚡ Comparar escenarios</button></div>
+      <div id="comp-result-precios" class="comp-result"></div>
+    </div>
+
+    <div class="comp-panel" id="comp-transporte">
+      <div class="comp-grid">
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-a">Ruta alternativa A</div>
+          <div class="form-grid" style="margin-top:.75rem">
+            <div class="form-group"><label>Distancia normal (km)</label><input type="number" id="ct1_nor" placeholder="10"/></div>
+            <div class="form-group"><label>Distancia desvío (km)</label><input type="number" id="ct1_des" placeholder="14"/></div>
+            <div class="form-group"><label>Costo/km (Bs)</label><input type="number" id="ct1_cos" placeholder="2"/></div>
+            <div class="form-group"><label>Viajes/semana</label><input type="number" id="ct1_via" placeholder="5"/></div>
+          </div>
+        </div>
+        <div class="comp-vs">VS</div>
+        <div class="comp-escenario">
+          <div class="comp-badge escenario-b">Ruta alternativa B</div>
+          <div class="form-grid" style="margin-top:.75rem">
+            <div class="form-group"><label>Distancia normal (km)</label><input type="number" id="ct2_nor" placeholder="10"/></div>
+            <div class="form-group"><label>Distancia desvío (km)</label><input type="number" id="ct2_des" placeholder="20"/></div>
+            <div class="form-group"><label>Costo/km (Bs)</label><input type="number" id="ct2_cos" placeholder="2.5"/></div>
+            <div class="form-group"><label>Viajes/semana</label><input type="number" id="ct2_via" placeholder="5"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="compararTransporte()">⚡ Comparar escenarios</button></div>
+      <div id="comp-result-transporte" class="comp-result"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="conclusiones-section" id="conclusiones">
+  <div class="container">
+    <div class="section-label" data-i18n="conc_label">Reflexión</div>
+    <h2 data-i18n="conc_title">Conclusiones</h2>
+    <div class="conclusiones-grid">
+      <div class="conclusion-item">
+        <div class="c-num">01</div>
+        <h3 data-i18n="conc1_t">Los modelos matemáticos explican la realidad</h3>
+        <p data-i18n="conc1_d">Fórmulas simples permiten anticipar situaciones críticas y tomar decisiones informadas antes de que ocurran, ayudando a planificar con mayor precisión.</p>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-num">02</div>
+        <h3 data-i18n="conc2_t">El pánico amplifica la crisis</h3>
+        <p data-i18n="conc2_d">Un aumento de demanda del 40% por rumores convierte un stock suficiente en uno deficitario. La información veraz y oportuna reduce el pánico colectivo.</p>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-num">03</div>
+        <h3 data-i18n="conc3_t">El poder adquisitivo se erosiona silenciosamente</h3>
+        <p data-i18n="conc3_d">Cuando los precios suben pero el salario no, la familia compra progresivamente menos. Este proceso gradual es invisible hasta que se cuantifica.</p>
+      </div>
+      <div class="conclusion-item">
+        <div class="c-num">04</div>
+        <h3 data-i18n="conc4_t">La tecnología como herramienta de comprensión</h3>
+        <p data-i18n="conc4_d">Desarrollar simuladores web educativos permite a estudiantes, familias y autoridades comprender problemas complejos de forma visual e interactiva.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="feedback-section" id="feedback">
+  <div class="container">
+    <div class="section-label" data-i18n="feed_label">Opinión</div>
+    <h2 data-i18n="feed_title">¿Qué te pareció el simulador?</h2>
+    <p class="section-desc" data-i18n="feed_desc">Tu opinión nos ayuda a mejorar. Todos los campos son opcionales excepto la calificación.</p>
+
+    <div class="feedback-card">
+      <div class="feedback-form-grid">
+
+        <div class="form-group">
+          <label for="feed_nombre" data-i18n="feed_nom">Nombre (opcional)</label>
+          <input type="text" id="feed_nombre" placeholder="Tu nombre" maxlength="60"/>
+        </div>
+
+        <div class="form-group">
+          <label for="feed_sim" data-i18n="feed_sim_lbl">Simulador que más usaste</label>
+          <select id="feed_sim">
+            <option value="" data-i18n="feed_opt0">Selecciona uno...</option>
+            <option value="Carburante"       data-i18n="tab1">Carburante</option>
+            <option value="Precios"          data-i18n="tab2">Precios</option>
+            <option value="Transporte"       data-i18n="tab3">Transporte</option>
+            <option value="Presupuesto"      data-i18n="tab4">Presupuesto</option>
+            <option value="Escasez"          data-i18n="tab5">Escasez</option>
+            <option value="Poder adquisitivo"data-i18n="tab6">Poder adquisitivo</option>
+          </select>
+        </div>
+
+        <div class="form-group full-col">
+          <label data-i18n="feed_rating">Calificación del simulador</label>
+          <div class="stars-wrap" id="starsWrap" role="radiogroup" aria-label="Calificación">
+            <span class="star" data-val="1" role="radio" aria-label="1 estrella" tabindex="0">★</span>
+            <span class="star" data-val="2" role="radio" aria-label="2 estrellas" tabindex="0">★</span>
+            <span class="star" data-val="3" role="radio" aria-label="3 estrellas" tabindex="0">★</span>
+            <span class="star" data-val="4" role="radio" aria-label="4 estrellas" tabindex="0">★</span>
+            <span class="star" data-val="5" role="radio" aria-label="5 estrellas" tabindex="0">★</span>
+          </div>
+          <span class="star-texto" id="starTexto"></span>
+        </div>
+
+        <div class="form-group full-col">
+          <label for="feed_comentario" data-i18n="feed_com">Comentario</label>
+          <textarea id="feed_comentario" placeholder="¿Qué mejorarías? ¿Fue útil?" rows="4" maxlength="500"></textarea>
+          <span class="char-count" id="charCount">0 / 500</span>
+        </div>
+
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="enviarFeedback()" data-i18n="btn_enviar">Enviar feedback</button>
+        <button class="btn btn-ghost"   onclick="resetFeedback()"  data-i18n="btn_limpiar">Limpiar</button>
+      </div>
+      <div id="feedback-respuestas" class="feed-respuestas"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="creditos-section" id="creditos">
+  <div class="container">
+    <div class="creditos-card">
+      <div class="cred-badge" data-i18n="cred_badge">Proyecto Final</div>
+      
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <img src="img/logo-umsa.png" alt="Logo Universidad Mayor de San Andrés" style="max-height: 90px;" aling="center">
+      </div>
+      
+      <h2 data-i18n="cred_title">Créditos del Proyecto</h2>
+      <div class="cred-info-grid">
+        <div class="cred-item">
+          <span class="cred-label" data-i18n="cred_mat">Materia</span>
+          <span class="cred-value">Programación Web I</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-label" data-i18n="cred_pro">Proyecto</span>
+          <span class="cred-value">SimuCrisis Bolivia</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-label" data-i18n="cred_tec">Tecnologías</span>
+          <span class="cred-value">HTML5 · CSS3 · JavaScript · DOM · Chart.js</span>
+        </div>
+        <div class="cred-item">
+          <span class="cred-label" data-i18n="cred_fin">Propósito</span>
+          <span class="cred-value" data-i18n="cred_fin_val">Herramienta educativa · Sin fines políticos</span>
+        </div>
+      </div>
+      <p class="cred-nota" data-i18n="cred_nota">⚠️ Esta aplicación tiene fines exclusivamente educativos. Demuestra el uso de HTML5, CSS3, JavaScript y DOM para modelar situaciones económicas reales mediante modelos matemáticos simples.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">⚡</span>
+        <span>SimuCrisis Bolivia</span>
+      </div>
+      <p data-i18n="footer_copy">Proyecto Final Programación Web I — <span id="footer-year"></span></p>
+      <div class="footer-techs">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>DOM API</span>
+        <span>Chart.js</span>
+        <span>localStorage</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Volver al inicio" title="Volver al inicio">↑</button>
+
+<button class="help-btn" id="helpBtn" title="Atajos de teclado y ayuda" aria-label="Ayuda">?</button>
+
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Ayuda del simulador">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Atajos de teclado y ayuda</h3>
+      <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="help-section">
+        <h4>⌨️ Atajos de teclado</h4>
+        <div class="shortcut-grid">
+          <div class="shortcut-item"><kbd>Enter</kbd><span>Calcular en el simulador activo</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>1</kbd><span>Ir a simulador Carburante</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>2</kbd><span>Ir a simulador Precios</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>3</kbd><span>Ir a simulador Transporte</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>4</kbd><span>Ir a simulador Presupuesto</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>5</kbd><span>Ir a simulador Escasez</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>6</kbd><span>Ir a simulador Poder Adq.</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>T</kbd><span>Cambiar tema (oscuro/claro/contraste)</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>L</kbd><span>Cambiar idioma (ES/EN)</span></div>
+          <div class="shortcut-item"><kbd>Ctrl</kbd>+<kbd>P</kbd><span>Imprimir resultado activo</span></div>
+          <div class="shortcut-item"><kbd>Esc</kbd><span>Cerrar este panel</span></div>
+          <div class="shortcut-item"><kbd>?</kbd><span>Abrir esta ayuda</span></div>
+        </div>
+      </div>
+      <div class="help-section">
+        <h4>💡 Consejos de uso</h4>
+        <ul class="help-tips">
+          <li>Haz clic en cualquier <strong>caso de estudio</strong> para cargar datos automáticamente.</li>
+          <li>Usa el botón <strong>🔗 Compartir</strong> para copiar un enlace con los datos del cálculo.</li>
+          <li>Los formularios se guardan automáticamente — si recargas, los datos siguen ahí.</li>
+          <li>Abre la consola del navegador (F12) para ver los resultados de las pruebas unitarias.</li>
+          <li>El comparador permite ver dos escenarios del mismo simulador lado a lado.</li>
+          <li>El panel de <strong>Impacto Total</strong> resume el efecto económico combinado.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script src="js/script.js"></script>
+<script src="js/tests.js"></script>
+</body>
+</html>
